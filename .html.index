@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo de Reflexo - 2 Jogadores</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #5C258D, #4389A2);
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  #status {
+    font-size: 1.5em;
+    margin: 20px 0;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 20px;
+  }
+
+  button {
+    background: white;
+    color: #333;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #eee;
+  }
+
+  #start {
+    margin-top: 30px;
+    background: #00ff88;
+  }
+</style>
+</head>
+<body>
+  <h1>Jogo de Reflexo ⚡</h1>
+  <p>Espere o "GO!" aparecer e clique o mais rápido possível!</p>
+
+  <div id="status">Clique em "Começar" para jogar</div>
+
+  <div class="buttons">
+    <button id="p1">Jogador 1</button>
+    <button id="p2">Jogador 2</button>
+  </div>
+
+  <button id="start">Começar</button>
+
+  <script>
+    let started = false;
+    let ready = false;
+    let timeout;
+
+    const statusText = document.getElementById("status");
+    const btnP1 = document.getElementById("p1");
+    const btnP2 = document.getElementById("p2");
+    const startBtn = document.getElementById("start");
+
+    btnP1.disabled = true;
+    btnP2.disabled = true;
+
+    startBtn.onclick = () => {
+      started = true;
+      ready = false;
+      btnP1.disabled = true;
+      btnP2.disabled = true;
+      statusText.textContent = "Aguardando...";
+      startBtn.disabled = true;
+
+      // tempo aleatório antes do "GO!"
+      const delay = Math.random() * 3000 + 2000; // entre 2 e 5s
+      timeout = setTimeout(() => {
+        ready = true;
+        statusText.textContent = "GO!";
+        btnP1.disabled = false;
+        btnP2.disabled = false;
+      }, delay);
+    };
+
+    function clickPlayer(player) {
+      if (!started) return;
+      if (!ready) {
+        clearTimeout(timeout);
+        statusText.textContent = `😅 ${player} clicou antes do tempo!`;
+      } else {
+        statusText.textContent = `🏆 ${player} venceu!`;
+      }
+      resetGame();
+    }
+
+    function resetGame() {
+      started = false;
+      ready = false;
+      startBtn.disabled = false;
+      btnP1.disabled = true;
+      btnP2.disabled = true;
+    }
+
+    btnP1.onclick = () => clickPlayer("Jogador 1");
+    btnP2.onclick = () => clickPlayer("Jogador 2");
+  </script>
+</body>
+</html>
